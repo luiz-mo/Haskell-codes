@@ -57,6 +57,6 @@ formaGrupo :: Int -> Grupo
 formaGrupo 0 = []
 formaGrupo n = base2 n : formaGrupo (n-1)
 
-formaDocs :: Grupo -> Grupo
-formaDocs [] = []
-formaDocs lista = [x | x <- lista, retSeg x == "doutor"]
+formaDocs :: Grupo -> [String]
+formaDocs lista = [nome | (nome, titulo, genero) <- lista, retSeg (nome, titulo, genero) == "doutor"]
+
